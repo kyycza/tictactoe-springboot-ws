@@ -1,5 +1,9 @@
 package com.svi.training.tictactoe.enums;
 
 public enum Symbol {
-    X, O
+    X, O;
+
+    public Symbol opposite() {
+        return this == X ? O : X;
+    }
 }
