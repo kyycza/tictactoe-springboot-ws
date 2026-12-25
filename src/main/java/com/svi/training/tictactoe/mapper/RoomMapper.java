@@ -1,0 +1,77 @@
+package com.svi.training.tictactoe.mapper;
+
+import com.svi.training.tictactoe.dto.response.RoomPlayerResponse;
+import com.svi.training.tictactoe.dto.response.RoomResponse;
+import com.svi.training.tictactoe.dto.response.RoomSummaryResponse;
+import com.svi.training.tictactoe.enums.GameResult;
+import com.svi.training.tictactoe.enums.ResponseMessage;
+import com.svi.training.tictactoe.enums.Symbol;
+import com.svi.training.tictactoe.model.Move;
+import com.svi.training.tictactoe.model.Room;
+import com.svi.training.tictactoe.model.RoomPlayer;
+import com.svi.training.tictactoe.rules.GameRules;
+import org.springframework.stereotype.Component;
+
+import java.util.Arrays;
+import java.util.List;
+
+@Component
+public class RoomMapper {
+
+    private final GameRules gameRules;
+
+    public RoomMapper(GameRules gameRules) {
+        this.gameRules = gameRules;
+    }
+
+    /** The board, turn, result and scores come from the moves of the current game. */
+    public RoomResponse toResponse(Room room, List<Move> moves, ResponseMessage message) {
+        GameResult result = gameRules.findResult(moves);
+        return new RoomResponse(
+                room.getCode(),
+                room.getStatus().name(),
+                toPlayerResponse(room.getPlayerX()),
+                toPlayerResponse(room.getPlayerO()),
+                room.getGameid(),
+                room.getRound(),
+                toCells(gameRules.findBoard(moves)),
+                gameRules.findTurn(moves, room.getStarter()).name(),
+                result.name(),
+                gameRules.findWinLine(moves),
+                room.getScoreX() + countIf(result == GameResult.X_WON),
+                room.getScoreO() + countIf(result == GameResult.O_WON),
+                room.getDraws() + countIf(result == GameResult.DRAW),
+                room.getLeftBy(),
+                message.getText());
+    }
+
+    public RoomSummaryResponse toSummary(Room room) {
+        int playerCount = room.getPlayerO() == null ? 1 : 2;
+        return new RoomSummaryResponse(room.getCode(), room.getStatus().name(),
+                room.getPlayerX().getName(), playerCount);
+    }
+
+    private RoomPlayerResponse toPlayerResponse(RoomPlayer player) {
+        if (player == null) {
+            return null;
+        }
+        return new RoomPlayerResponse(
+                player.getPlayerid(),
+                player.getName(),
+                player.getCharacter(),
+                player.isReady(),
+                player.isRematch(),
+                player.getAwaySince() > 0);
+    }
+
+    /** An empty cell is "". */
+    private List<String> toCells(Symbol[] board) {
+        return Arrays.stream(board)
+                .map(symbol -> symbol == null ? "" : symbol.name())
+                .toList();
+    }
+
+    private int countIf(boolean condition) {
+        return condition ? 1 : 0;
+    }
+}
