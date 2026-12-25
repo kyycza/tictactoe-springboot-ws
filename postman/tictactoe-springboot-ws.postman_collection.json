@@ -1,0 +1,2468 @@
+{
+  "info": {
+    "name": "TicTacToe Spring Boot WS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "gameId",
+      "value": "11111111-1111-4111-8111-111111111111"
+    },
+    {
+      "key": "playerX",
+      "value": "22222222-2222-4222-8222-222222222222"
+    },
+    {
+      "key": "playerO",
+      "value": "33333333-3333-4333-8333-333333333333"
+    },
+    {
+      "key": "roomCode",
+      "value": ""
+    },
+    {
+      "key": "hostId",
+      "value": ""
+    },
+    {
+      "key": "guestId",
+      "value": ""
+    },
+    {
+      "key": "roomGameId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('Service is UP', () => pm.expect(pm.response.json().status).to.eql('UP'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Games",
+      "item": [
+        {
+          "name": "Get all games (204 if there are no records)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200 or 204', () => pm.expect(pm.response.code).to.be.oneOf([200, 204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Save move: X takes cell 4 (starts a new game)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('gameId', pm.variables.replaceIn('{{$guid}}'));",
+                  "pm.collectionVariables.set('playerX', pm.variables.replaceIn('{{$guid}}'));",
+                  "pm.collectionVariables.set('playerO', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerX}}\",\n  \"playerName\": \"Ana\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2026-12-24 16:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Save move: O takes cell 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerO}}\",\n  \"playerName\": \"Ben\",\n  \"symbol\": \"O\",\n  \"location\": 0,\n  \"datesave\": \"2026-12-24 16:00:05\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all games, first page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Records found.\"));",
+                  "pm.test('Has page info', () => pm.expect(pm.response.json()).to.include.keys('list','page','size','totalItems','totalPages'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get one game (oldest move first)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Records found.\"));",
+                  "pm.test('Has 2 moves, oldest first', () => pm.expect(pm.response.json().list.map(m => m.location)).to.eql([4, 0]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/{{gameId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "{{gameId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Game errors",
+      "item": [
+        {
+          "name": "400 Location already taken",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record could not be saved.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Location already taken.\"));",
+                  "pm.test('No UUID is shown', () => pm.expect(pm.response.text()).to.not.match(/[0-9a-f]{8}-[0-9a-f]{4}/i));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerX}}\",\n  \"playerName\": \"Ana\",\n  \"symbol\": \"X\",\n  \"location\": 0,\n  \"datesave\": \"2026-12-24 16:00:10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Not your turn",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record could not be saved.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"It is not O's turn.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerO}}\",\n  \"playerName\": \"Ben\",\n  \"symbol\": \"O\",\n  \"location\": 1,\n  \"datesave\": \"2026-12-24 16:00:10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Location out of range",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record could not be saved.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"location must be a number from 0 to 8.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerX}}\",\n  \"playerName\": \"Ana\",\n  \"symbol\": \"X\",\n  \"location\": 9,\n  \"datesave\": \"2026-12-24 16:00:10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Wrong symbol",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record could not be saved.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"symbol must be X or O.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerX}}\",\n  \"playerName\": \"Ana\",\n  \"symbol\": \"Z\",\n  \"location\": 1,\n  \"datesave\": \"2026-12-24 16:00:10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Missing playerName",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record could not be saved.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"playerName is required.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerX}}\",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"2026-12-24 16:00:10\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Date is not real",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record could not be saved.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"datesave is not a real date.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerX}}\",\n  \"playerName\": \"Ana\",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"2026-02-31 10:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Body is not JSON",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record could not be saved.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{ not json",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 gameid is not a UUID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"gameid has an invalid value.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Negative page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"page cannot be negative.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games?page=-1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "-1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Size too big",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"size must be from 1 to 50.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games?size=51",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games"
+              ],
+              "query": [
+                {
+                  "key": "size",
+                  "value": "51"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 Game not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record not found.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Game not found.\"));",
+                  "pm.test('No UUID is shown', () => pm.expect(pm.response.text()).to.not.match(/[0-9a-f]{8}-[0-9a-f]{4}/i));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/99999999-9999-4999-8999-999999999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "99999999-9999-4999-8999-999999999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 Path not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Path not found.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/nothing",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "nothing"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "405 Method not allowed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 405', () => pm.expect(pm.response.code).to.be.oneOf([405]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Method not allowed.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerX}}\",\n  \"playerName\": \"Ana\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2026-12-24 16:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "415 Unsupported media type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 415', () => pm.expect(pm.response.code).to.be.oneOf([415]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Unsupported media type.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "hello",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Players",
+      "item": [
+        {
+          "name": "Get all players (latest player first)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Records found.\"));",
+                  "pm.test('Players have an ID and a name', () => pm.expect(pm.response.json().list[0]).to.have.all.keys('playerid','playerName'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/players",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "players"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all players, one per page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Records found.\"));",
+                  "pm.test('Only 1 player is shown', () => pm.expect(pm.response.json().list).to.have.lengthOf(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/players?page=0&size=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "players"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get the games of a player",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Records found.\"));",
+                  "pm.test('Has the game we saved', () => pm.expect(pm.response.json().list.map(g => g.gameid)).to.eql([pm.collectionVariables.get('gameId')]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/players/{{playerX}}/games",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "players",
+                "{{playerX}}",
+                "games"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "204 Page after the last page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.expect(pm.response.code).to.be.oneOf([204]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/players/{{playerX}}/games?page=99",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "players",
+                "{{playerX}}",
+                "games"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "99"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 Player not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record not found.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Player not found.\"));",
+                  "pm.test('No UUID is shown', () => pm.expect(pm.response.text()).to.not.match(/[0-9a-f]{8}-[0-9a-f]{4}/i));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/players/99999999-9999-4999-8999-999999999999/games",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "players",
+                "99999999-9999-4999-8999-999999999999",
+                "games"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 playerid is not a UUID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"playerid has an invalid value.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/players/abc/games",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "players",
+                "abc",
+                "games"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Negative page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"page cannot be negative.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/players?page=-1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "players"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "-1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Rooms",
+      "item": [
+        {
+          "name": "Create a room (Ana is the host)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.expect(pm.response.code).to.be.oneOf([201]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));",
+                  "pm.test(\"Ana is waiting in the lobby\", () => { const room = pm.response.json(); pm.expect(room.status).to.eql(\"WAITING\"); pm.expect(room.playerX.playerName).to.eql(\"Ana\"); pm.expect(room.playerO).to.eql(null); });",
+                  "pm.collectionVariables.set('roomCode', pm.response.json().code);",
+                  "pm.collectionVariables.set('hostId', pm.response.json().playerX.playerid);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerName\": \"Ana\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get open rooms",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Records found.\"));",
+                  "pm.test('Rooms have a code and a host', () => pm.expect(pm.response.json().list[0]).to.have.all.keys('code','status','hostName','playerCount'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Same name (not case sensitive)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"That name is already in the room. Please use another name.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/join",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "join"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerName\": \"ana\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Join the room (Ben is the guest)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));",
+                  "pm.test(\"Ben has the second seat\", () => { const room = pm.response.json(); pm.expect(room.playerO.playerName).to.eql(\"Ben\"); });",
+                  "pm.collectionVariables.set('guestId', pm.response.json().playerO.playerid);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/join",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "join"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerName\": \"Ben\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Room is full",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"The room is already full.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/join",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "join"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerName\": \"Cha\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Ready without a character",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Pick a character first.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{hostId}}/ready",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{hostId}}",
+                "ready"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ana picks Joy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{hostId}}/character",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{hostId}}",
+                "character"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"character\": \"joy\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Ben picks the same character",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"The other player already picked that character.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{guestId}}/character",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{guestId}}",
+                "character"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"character\": \"joy\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ben picks Sadness",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{guestId}}/character",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{guestId}}",
+                "character"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"character\": \"sadness\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Start before both are ready",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Both players must be ready.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{hostId}}/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{hostId}}",
+                "start"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ana is ready",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));",
+                  "pm.test(\"Ana is ready\", () => { const room = pm.response.json(); pm.expect(room.playerX.ready).to.eql(true); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{hostId}}/ready",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{hostId}}",
+                "ready"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ben is ready",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));",
+                  "pm.test(\"Ben is ready\", () => { const room = pm.response.json(); pm.expect(room.playerO.ready).to.eql(true); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{guestId}}/ready",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{guestId}}",
+                "ready"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Only the host can start",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Only the host can start the game.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{guestId}}/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{guestId}}",
+                "start"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ana starts the game",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));",
+                  "pm.test(\"The game started and X is first\", () => { const room = pm.response.json(); pm.expect(room.status).to.eql(\"PLAYING\"); pm.expect(room.turn).to.eql(\"X\"); pm.expect(room.round).to.eql(1); });",
+                  "pm.collectionVariables.set('roomGameId', pm.response.json().gameid);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{hostId}}/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{hostId}}",
+                "start"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Rematch too early",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"The round is not finished yet.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{hostId}}/rematch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{hostId}}",
+                "rematch"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "X takes cell 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{roomGameId}}\",\n  \"playerid\": \"{{hostId}}\",\n  \"playerName\": \"Ana\",\n  \"symbol\": \"X\",\n  \"location\": 0,\n  \"datesave\": \"2026-12-24 17:00:01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "O takes cell 3",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{roomGameId}}\",\n  \"playerid\": \"{{guestId}}\",\n  \"playerName\": \"Ben\",\n  \"symbol\": \"O\",\n  \"location\": 3,\n  \"datesave\": \"2026-12-24 17:00:02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "X takes cell 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{roomGameId}}\",\n  \"playerid\": \"{{hostId}}\",\n  \"playerName\": \"Ana\",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"2026-12-24 17:00:03\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "O takes cell 4",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{roomGameId}}\",\n  \"playerid\": \"{{guestId}}\",\n  \"playerName\": \"Ben\",\n  \"symbol\": \"O\",\n  \"location\": 4,\n  \"datesave\": \"2026-12-24 17:00:04\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "X takes cell 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{roomGameId}}\",\n  \"playerid\": \"{{hostId}}\",\n  \"playerName\": \"Ana\",\n  \"symbol\": \"X\",\n  \"location\": 2,\n  \"datesave\": \"2026-12-24 17:00:05\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get the room: X won",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Records found.\"));",
+                  "pm.test(\"Board, result and score are correct\", () => { const room = pm.response.json(); pm.expect(room.board).to.eql([\"X\", \"X\", \"X\", \"O\", \"O\", \"\", \"\", \"\", \"\"]); pm.expect(room.result).to.eql(\"X_WON\"); pm.expect(room.winLine).to.eql([0, 1, 2]); pm.expect(room.scoreX).to.eql(1); pm.expect(room.scoreO).to.eql(0); pm.expect(room.draws).to.eql(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Restart a finished round",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Invalid request.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"The round is already finished.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{hostId}}/restart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{hostId}}",
+                "restart"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ana wants a rematch",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));",
+                  "pm.test(\"Still round 1, waiting for Ben\", () => { const room = pm.response.json(); pm.expect(room.round).to.eql(1); pm.expect(room.playerX.rematch).to.eql(true); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{hostId}}/rematch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{hostId}}",
+                "rematch"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ben wants a rematch (round 2 starts)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));",
+                  "pm.test(\"Round 2: O is first, empty board, score is kept\", () => { const room = pm.response.json(); pm.expect(room.round).to.eql(2); pm.expect(room.turn).to.eql(\"O\"); pm.expect(room.result).to.eql(\"UNFINISHED\"); pm.expect(room.board).to.eql([\"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\"]); pm.expect(room.scoreX).to.eql(1); });",
+                  "pm.test(\"There is a new game\", () => pm.expect(pm.response.json().gameid).to.not.eql(pm.collectionVariables.get('roomGameId')));",
+                  "pm.collectionVariables.set('roomGameId', pm.response.json().gameid);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{guestId}}/rematch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{guestId}}",
+                "rematch"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Restart the round",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));",
+                  "pm.test(\"Still round 2\", () => { const room = pm.response.json(); pm.expect(room.round).to.eql(2); pm.expect(room.turn).to.eql(\"O\"); });",
+                  "pm.test(\"There is a new game\", () => pm.expect(pm.response.json().gameid).to.not.eql(pm.collectionVariables.get('roomGameId')));",
+                  "pm.collectionVariables.set('roomGameId', pm.response.json().gameid);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{guestId}}/restart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{guestId}}",
+                "restart"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ana's page closes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));",
+                  "pm.test(\"Ana is away\", () => { const room = pm.response.json(); pm.expect(room.playerX.away).to.eql(true); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{hostId}}/away",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{hostId}}",
+                "away"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ana comes back",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));",
+                  "pm.test(\"Ana is back\", () => { const room = pm.response.json(); pm.expect(room.playerX.away).to.eql(false); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{hostId}}/back",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{hostId}}",
+                "back"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ben leaves (the room closes)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));",
+                  "pm.test(\"Closed by Ben\", () => { const room = pm.response.json(); pm.expect(room.status).to.eql(\"CLOSED\"); pm.expect(room.leftBy).to.eql(\"Ben\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/players/{{guestId}}/leave",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "players",
+                "{{guestId}}",
+                "leave"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get the closed room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Records found.\"));",
+                  "pm.test(\"Ana can see who left\", () => { const room = pm.response.json(); pm.expect(room.status).to.eql(\"CLOSED\"); pm.expect(room.leftBy).to.eql(\"Ben\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 Join a closed room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record not found.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Room not found.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/{{roomCode}}/join",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "{{roomCode}}",
+                "join"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerName\": \"Cha\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 Room not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record not found.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Room not found.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms/ZZZZZ",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "ZZZZZ"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Missing playerName",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record could not be saved.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"playerName is required.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/rooms",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
