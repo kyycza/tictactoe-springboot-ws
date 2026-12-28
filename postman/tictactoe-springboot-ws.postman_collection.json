@@ -300,7 +300,10 @@
                   "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
                   "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record could not be saved.\"));",
                   "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Location already taken.\"));",
-                  "pm.test('No UUID is shown', () => pm.expect(pm.response.text()).to.not.match(/[0-9a-f]{8}-[0-9a-f]{4}/i));"
+                  "pm.test('No UUID is shown', () => {",
+                  "    pm.expect(pm.response.code).to.be.a('number');",
+                  "    pm.expect(pm.response.text()).to.not.match(/[0-9a-f]{8}-[0-9a-f]{4}/i);",
+                  "});"
                 ]
               }
             }
@@ -738,7 +741,10 @@
                   "pm.test('Status is 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));",
                   "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record not found.\"));",
                   "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Game not found.\"));",
-                  "pm.test('No UUID is shown', () => pm.expect(pm.response.text()).to.not.match(/[0-9a-f]{8}-[0-9a-f]{4}/i));"
+                  "pm.test('No UUID is shown', () => {",
+                  "    pm.expect(pm.response.code).to.be.a('number');",
+                  "    pm.expect(pm.response.text()).to.not.match(/[0-9a-f]{8}-[0-9a-f]{4}/i);",
+                  "});"
                 ]
               }
             }
@@ -1046,7 +1052,10 @@
                   "pm.test('Status is 404', () => pm.expect(pm.response.code).to.be.oneOf([404]));",
                   "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record not found.\"));",
                   "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Player not found.\"));",
-                  "pm.test('No UUID is shown', () => pm.expect(pm.response.text()).to.not.match(/[0-9a-f]{8}-[0-9a-f]{4}/i));"
+                  "pm.test('No UUID is shown', () => {",
+                  "    pm.expect(pm.response.code).to.be.a('number');",
+                  "    pm.expect(pm.response.text()).to.not.match(/[0-9a-f]{8}-[0-9a-f]{4}/i);",
+                  "});"
                 ]
               }
             }
