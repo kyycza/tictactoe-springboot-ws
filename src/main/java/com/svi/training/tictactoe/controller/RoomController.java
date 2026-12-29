@@ -7,6 +7,8 @@ import com.svi.training.tictactoe.dto.response.RoomResponse;
 import com.svi.training.tictactoe.dto.response.RoomSummaryResponse;
 import com.svi.training.tictactoe.service.RoomService;
 import com.svi.training.tictactoe.util.ResponseUtil;
+import com.svi.training.tictactoe.validation.PageNumber;
+import com.svi.training.tictactoe.validation.PageSize;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,8 +38,8 @@ public class RoomController {
     }
 
     @GetMapping
-    public ResponseEntity<PageResponse<RoomSummaryResponse>> getRooms(@RequestParam(defaultValue = "0") int page,
-                                                                      @RequestParam(defaultValue = "10") int size) {
+    public ResponseEntity<PageResponse<RoomSummaryResponse>> getRooms(@PageNumber @RequestParam(defaultValue = "0") int page,
+                                                                      @PageSize @RequestParam(defaultValue = "10") int size) {
         return ResponseUtil.okOrNoContent(roomService.getRooms(page, size));
     }
 

@@ -9,6 +9,8 @@ import com.svi.training.tictactoe.dto.response.PageResponse;
 import com.svi.training.tictactoe.service.GameService;
 import com.svi.training.tictactoe.service.MoveService;
 import com.svi.training.tictactoe.util.ResponseUtil;
+import com.svi.training.tictactoe.validation.PageNumber;
+import com.svi.training.tictactoe.validation.PageSize;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,8 +41,8 @@ public class GameController {
     }
 
     @GetMapping
-    public ResponseEntity<PageResponse<GameResponse>> getGames(@RequestParam(defaultValue = "0") int page,
-                                                               @RequestParam(defaultValue = "10") int size) {
+    public ResponseEntity<PageResponse<GameResponse>> getGames(@PageNumber @RequestParam(defaultValue = "0") int page,
+                                                               @PageSize @RequestParam(defaultValue = "10") int size) {
         return ResponseUtil.okOrNoContent(gameService.getGames(page, size));
     }
 
