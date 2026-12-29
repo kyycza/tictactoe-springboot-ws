@@ -5,7 +5,7 @@ The backend of a two-player Tic Tac Toe game. It manages the rooms, checks the g
 This is the Spring Boot version of the original Java 8 web service that ran on Payara.
 
 - **Java** 25
-- **Spring Boot** 4.2.1 (Web MVC, Validation, Actuator)
+- **Spring Boot** 4.2.1 (Web MVC, Validation, Actuator, WebSocket)
 - **Build** Maven Wrapper (`mvnw`)
 - **Storage** Flat files
 
@@ -38,6 +38,7 @@ These are in `src/main/resources/application.properties`.
 | Setting | Default | What it is |
 |---|---|---|
 | `server.port` | `8081` | Port of the service |
+| `spring.threads.virtual.enabled` | `true` | Each request runs on a virtual thread |
 | `app.records.path` | `records` | Folder where the files are saved |
 | `app.cors.allowed-origins` | `http://localhost:5173,http://127.0.0.1:5173` | Web apps that can call the service |
 
@@ -111,6 +112,15 @@ GET /api/v1/games?page=0&size=10
 }
 ```
 
+## Live updates (WebSocket + STOMP)
+
+Connect to `ws://localhost:8081/ws`, then subscribe to a topic. The service only sends updates here. All actions still use the REST endpoints.
+
+| Topic | Sent when | Message |
+|---|---|---|
+| `/topic/rooms` | A room is created or changed | The first page of open rooms |
+| `/topic/rooms/{code}` | The room changes or a move is saved | The room with its board, turn, result and scores |
+
 ## Status codes
 
 | Code | When |
@@ -141,10 +151,11 @@ controller -> service (interface + impl) -> repository (interface + impl) -> fil
 
 | Package | Job |
 |---|---|
-| `config` | CORS settings |
+| `config` | CORS and WebSocket settings |
 | `controller` | Receives the requests and calls the services |
 | `dto` | What the API receives and returns |
 | `enums` | Fixed values and messages |
+| `event` | Announces that a room changed or a move was saved |
 | `exception` | Custom exceptions and the global exception handler |
 | `mapper` | Converts between models and DTOs |
 | `model` | The stored data |
@@ -152,6 +163,7 @@ controller -> service (interface + impl) -> repository (interface + impl) -> fil
 | `rules` | Tic Tac Toe rules |
 | `service` | The logic of the app |
 | `util` | Shared response helper |
+| `websocket` | Listens to the events and sends live updates |
 
 ## Saved files
 
@@ -176,7 +188,7 @@ The board is not saved in the room file. It is built from the moves of the curre
 | Several exception mappers | One `@RestControllerAdvice` |
 | Custom health endpoint | Actuator (`/actuator/health`) |
 | 404 for empty lists, no pages | 204 for empty lists, with pages |
-| No room endpoints | Room endpoints |
+| No room endpoints | Room endpoints with live updates |
 
 ## Postman
 
