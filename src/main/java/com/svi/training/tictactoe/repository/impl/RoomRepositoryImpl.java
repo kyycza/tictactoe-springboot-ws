@@ -55,7 +55,6 @@ public class RoomRepositoryImpl implements RoomRepository {
         fileStorage.writeLines(FOLDER, room.getCode(), lines);
     }
 
-    /** status,gameid,round,starter,scoreX,scoreO,draws,leftBy */
     private String toLine(Room room) {
         return String.join(SEPARATOR,
                 room.getStatus().name(),
@@ -68,7 +67,6 @@ public class RoomRepositoryImpl implements RoomRepository {
                 room.getLeftBy());
     }
 
-    /** playerid,name,character,ready,rematch,awaySince */
     private String toLine(RoomPlayer player) {
         return String.join(SEPARATOR,
                 player.getPlayerid().toString(),
@@ -110,7 +108,6 @@ public class RoomRepositoryImpl implements RoomRepository {
         return player;
     }
 
-    /** -1 keeps the empty parts, like a character that isn't picked yet. */
     private String[] split(String line) {
         return line.split(SEPARATOR, -1);
     }

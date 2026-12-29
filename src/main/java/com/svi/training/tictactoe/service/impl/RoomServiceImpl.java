@@ -29,7 +29,7 @@ import java.util.UUID;
 @Service
 public class RoomServiceImpl implements RoomService {
 
-    private static final String CODE_CHARACTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O and 1/I
+    private static final String CODE_CHARACTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     private static final String CODE_FORMAT = "[A-Z2-9]{5}";
     private static final int CODE_LENGTH = 5;
     private static final long AWAY_LIMIT_MS = 10_000;
@@ -58,7 +58,6 @@ public class RoomServiceImpl implements RoomService {
         return save(new Room(createCode(), createPlayer(playerName)));
     }
 
-    /** Closed rooms are not listed. */
     @Override
     public synchronized PageResponse<RoomSummaryResponse> getRooms(int page, int size) {
         List<Room> rooms = roomRepository.findAll();
@@ -70,7 +69,6 @@ public class RoomServiceImpl implements RoomService {
         return pageMapper.toPage(openRooms, page, size);
     }
 
-    /** A closed room is still returned, so the other player can see who left. */
     @Override
     public synchronized RoomResponse getRoom(String code) {
         Room room = findRoom(code);
@@ -122,7 +120,6 @@ public class RoomServiceImpl implements RoomService {
         return save(room);
     }
 
-    /** Clears the board by starting a new game. The round and the first player stay the same. */
     @Override
     public synchronized RoomResponse restartRound(String code, UUID playerid) {
         Room room = findOpenRoom(code);
@@ -133,7 +130,6 @@ public class RoomServiceImpl implements RoomService {
         return save(room);
     }
 
-    /** The next round starts when both players ask for it. */
     @Override
     public synchronized RoomResponse requestRematch(String code, UUID playerid) {
         Room room = findOpenRoom(code);
@@ -147,7 +143,6 @@ public class RoomServiceImpl implements RoomService {
         return save(room);
     }
 
-    /** The player's page was closed or refreshed. */
     @Override
     public synchronized RoomResponse markAway(String code, UUID playerid) {
         Room room = findOpenRoom(code);
@@ -186,7 +181,6 @@ public class RoomServiceImpl implements RoomService {
         }
     }
 
-    /** A guest who leaves the lobby opens the seat again. Anyone else who leaves closes the room. */
     private void removePlayer(Room room, RoomPlayer player) {
         if (player == room.getPlayerO() && room.getStatus() == RoomStatus.WAITING) {
             room.setPlayerO(null);
@@ -196,7 +190,6 @@ public class RoomServiceImpl implements RoomService {
         }
     }
 
-    /** Removes a player who didn't come back in time. */
     private void removeAwayPlayers(Room room) {
         for (RoomPlayer player : new RoomPlayer[]{room.getPlayerX(), room.getPlayerO()}) {
             if (room.getStatus() != RoomStatus.CLOSED && isGone(player)) {
@@ -241,7 +234,6 @@ public class RoomServiceImpl implements RoomService {
         return player == room.getPlayerX() ? room.getPlayerO() : room.getPlayerX();
     }
 
-    /** In the lobby there is no game yet, so there are no moves. */
     private List<Move> findMoves(Room room) {
         return room.getGameid() == null ? List.of() : gameRepository.findMoves(room.getGameid());
     }
@@ -250,14 +242,12 @@ public class RoomServiceImpl implements RoomService {
         return gameRules.findResult(findMoves(room));
     }
 
-    /** The same name always gets the same ID, so "Ana" and "ana" are one player. */
     private RoomPlayer createPlayer(String playerName) {
         String name = playerName.trim();
         byte[] text = name.toLowerCase(Locale.ROOT).getBytes(StandardCharsets.UTF_8);
         return new RoomPlayer(UUID.nameUUIDFromBytes(text), name);
     }
 
-    /** Tries again if the code is already used. */
     private String createCode() {
         StringBuilder code = new StringBuilder();
         for (int i = 0; i < CODE_LENGTH; i++) {

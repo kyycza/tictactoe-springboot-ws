@@ -9,15 +9,15 @@ public class Room {
 
     private final String code;
     private RoomStatus status = RoomStatus.WAITING;
-    private UUID gameid;                    // the current game, or null in the lobby
+    private UUID gameid;
     private int round = 1;
-    private Symbol starter = Symbol.X;      // who moves first this round
+    private Symbol starter = Symbol.X;
     private int scoreX;
     private int scoreO;
     private int draws;
-    private String leftBy = "";             // who closed the room
-    private final RoomPlayer playerX;       // the host
-    private RoomPlayer playerO;             // the guest, or null if the seat is open
+    private String leftBy = "";
+    private final RoomPlayer playerX;
+    private RoomPlayer playerO;
 
     public Room(String code, RoomPlayer host) {
         this.code = code;
