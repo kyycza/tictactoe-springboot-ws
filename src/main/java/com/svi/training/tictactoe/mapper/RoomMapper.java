@@ -12,8 +12,11 @@ import com.svi.training.tictactoe.model.RoomPlayer;
 import com.svi.training.tictactoe.rules.GameRules;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
 
 @Component
 public class RoomMapper {
@@ -48,6 +51,12 @@ public class RoomMapper {
         int playerCount = room.getPlayerO() == null ? 1 : 2;
         return new RoomSummaryResponse(room.getCode(), room.getStatus().name(),
                 room.getPlayerX().getName(), playerCount);
+    }
+
+    public RoomPlayer toPlayer(String playerName) {
+        String name = playerName.trim();
+        byte[] text = name.toLowerCase(Locale.ROOT).getBytes(StandardCharsets.UTF_8);
+        return new RoomPlayer(UUID.nameUUIDFromBytes(text), name);
     }
 
     private RoomPlayerResponse toPlayerResponse(RoomPlayer player) {
