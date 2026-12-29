@@ -4,8 +4,6 @@ public enum ErrorMessage {
 
     INVALID_BODY("The request body is missing, is not valid JSON, or has a field with the wrong type."),
     INVALID_PARAMETER("%s has an invalid value."),
-    INVALID_PAGE("page cannot be negative."),
-    INVALID_SIZE("size must be from 1 to 50."),
 
     INVALID_DATE("datesave is not a real date."),
     GAME_FINISHED("The game is already finished."),
