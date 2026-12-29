@@ -12,6 +12,8 @@ import com.svi.training.tictactoe.repository.GameRepository;
 import com.svi.training.tictactoe.repository.PlayerRepository;
 import com.svi.training.tictactoe.rules.GameRules;
 import com.svi.training.tictactoe.service.MoveService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +25,7 @@ import java.time.format.ResolverStyle;
 @Service
 public class MoveServiceImpl implements MoveService {
 
+    private static final Logger log = LoggerFactory.getLogger(MoveServiceImpl.class);
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter
             .ofPattern("uuuu-MM-dd HH:mm:ss")
             .withResolverStyle(ResolverStyle.STRICT);
@@ -53,6 +56,7 @@ public class MoveServiceImpl implements MoveService {
 
         gameRepository.saveMove(move);
         playerRepository.addGame(move.playerid(), move.gameid());
+        log.info("Move saved gameid={} symbol={} location={}", move.gameid(), move.symbol(), move.location());
         eventPublisher.publishEvent(new MoveSavedEvent(move.gameid()));
         return new MessageResponse(ResponseMessage.RECORD_SAVED.getText());
     }
