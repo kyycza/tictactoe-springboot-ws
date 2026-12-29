@@ -7,6 +7,7 @@ import com.svi.training.tictactoe.enums.ErrorMessage;
 import com.svi.training.tictactoe.enums.GameResult;
 import com.svi.training.tictactoe.enums.ResponseMessage;
 import com.svi.training.tictactoe.enums.RoomStatus;
+import com.svi.training.tictactoe.event.RoomChangedEvent;
 import com.svi.training.tictactoe.exception.InvalidRequestException;
 import com.svi.training.tictactoe.exception.RecordNotFoundException;
 import com.svi.training.tictactoe.mapper.PageMapper;
@@ -18,12 +19,14 @@ import com.svi.training.tictactoe.repository.GameRepository;
 import com.svi.training.tictactoe.repository.RoomRepository;
 import com.svi.training.tictactoe.rules.GameRules;
 import com.svi.training.tictactoe.service.RoomService;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -39,18 +42,21 @@ public class RoomServiceImpl implements RoomService {
     private final GameRules gameRules;
     private final RoomMapper roomMapper;
     private final PageMapper pageMapper;
+    private final ApplicationEventPublisher eventPublisher;
     private final SecureRandom random = new SecureRandom();
 
     public RoomServiceImpl(RoomRepository roomRepository,
                            GameRepository gameRepository,
                            GameRules gameRules,
                            RoomMapper roomMapper,
-                           PageMapper pageMapper) {
+                           PageMapper pageMapper,
+                           ApplicationEventPublisher eventPublisher) {
         this.roomRepository = roomRepository;
         this.gameRepository = gameRepository;
         this.gameRules = gameRules;
         this.roomMapper = roomMapper;
         this.pageMapper = pageMapper;
+        this.eventPublisher = eventPublisher;
     }
 
     @Override
@@ -164,6 +170,14 @@ public class RoomServiceImpl implements RoomService {
         return save(room);
     }
 
+    @Override
+    public synchronized Optional<String> findCodeByGame(UUID gameid) {
+        return roomRepository.findAll().stream()
+                .filter(room -> gameid.equals(room.getGameid()))
+                .map(Room::getCode)
+                .findFirst();
+    }
+
     private void startNextRound(Room room) {
         addScore(room, findResult(room));
         room.setRound(room.getRound() + 1);
@@ -194,7 +208,7 @@ public class RoomServiceImpl implements RoomService {
         for (RoomPlayer player : new RoomPlayer[]{room.getPlayerX(), room.getPlayerO()}) {
             if (room.getStatus() != RoomStatus.CLOSED && isGone(player)) {
                 removePlayer(room, player);
-                roomRepository.save(room);
+                save(room);
             }
         }
     }
@@ -259,6 +273,7 @@ public class RoomServiceImpl implements RoomService {
 
     private RoomResponse save(Room room) {
         roomRepository.save(room);
+        eventPublisher.publishEvent(new RoomChangedEvent(room.getCode()));
         return roomMapper.toResponse(room, findMoves(room), ResponseMessage.RECORD_SAVED);
     }
 
