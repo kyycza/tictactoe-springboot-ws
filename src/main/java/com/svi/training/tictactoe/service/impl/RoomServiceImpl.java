@@ -26,9 +26,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 
-/**
- * The methods are synchronized: if both players do something at the same time, one waits for the other.
- */
 @Service
 public class RoomServiceImpl implements RoomService {
 

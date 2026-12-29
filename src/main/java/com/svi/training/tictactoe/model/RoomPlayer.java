@@ -2,17 +2,14 @@ package com.svi.training.tictactoe.model;
 
 import java.util.UUID;
 
-/**
- * A player inside a room.
- */
 public class RoomPlayer {
 
     private final UUID playerid;
     private final String name;
-    private String character = "";  // empty until the player picks one
+    private String character = "";
     private boolean ready;
-    private boolean rematch;        // pressed Play again
-    private long awaySince;         // when the player's page closed, or 0 if they are here
+    private boolean rematch;
+    private long awaySince;
 
     public RoomPlayer(UUID playerid, String name) {
         this.playerid = playerid;

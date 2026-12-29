@@ -24,7 +24,6 @@ public class RoomMapper {
         this.gameRules = gameRules;
     }
 
-    /** The board, turn, result and scores come from the moves of the current game. */
     public RoomResponse toResponse(Room room, List<Move> moves, ResponseMessage message) {
         GameResult result = gameRules.findResult(moves);
         return new RoomResponse(
@@ -64,7 +63,6 @@ public class RoomMapper {
                 player.getAwaySince() > 0);
     }
 
-    /** An empty cell is "". */
     private List<String> toCells(Symbol[] board) {
         return Arrays.stream(board)
                 .map(symbol -> symbol == null ? "" : symbol.name())

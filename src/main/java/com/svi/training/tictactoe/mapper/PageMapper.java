@@ -13,7 +13,6 @@ public class PageMapper {
 
     private static final int MAX_SIZE = 50;
 
-    /** Takes one page out of the whole list. The first page is 0. */
     public <T> PageResponse<T> toPage(List<T> items, int page, int size) {
         checkPage(page, size);
         List<T> pageItems = items.stream()

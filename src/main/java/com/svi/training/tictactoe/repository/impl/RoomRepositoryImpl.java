@@ -15,9 +15,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Line 1 is the room, line 2 is the host, and line 3 is the guest (if there is one).
- */
 @Repository
 public class RoomRepositoryImpl implements RoomRepository {
 

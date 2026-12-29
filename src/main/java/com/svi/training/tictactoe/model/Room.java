@@ -5,9 +5,6 @@ import com.svi.training.tictactoe.enums.Symbol;
 
 import java.util.UUID;
 
-/**
- * One room. The board is not saved here: it comes from the moves of the current game.
- */
 public class Room {
 
     private final String code;
