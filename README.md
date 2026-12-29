@@ -157,13 +157,14 @@ controller -> service (interface + impl) -> repository (interface + impl) -> fil
 | `enums` | Fixed values and messages |
 | `event` | Announces that a room changed or a move was saved |
 | `exception` | Custom exceptions and the global exception handler |
+| `listener` | Listens to the events and sends live updates |
 | `mapper` | Converts between models and DTOs |
 | `model` | The stored data |
 | `repository` | Reads and writes the files |
-| `rules` | Tic Tac Toe rules |
+| `rules` | Tic Tac Toe rules and room rules |
 | `service` | The logic of the app |
-| `util` | Shared response helper |
-| `websocket` | Listens to the events and sends live updates |
+| `util` | Small shared helpers |
+| `validation` | Checks for the page number and page size |
 
 ## Saved files
 
