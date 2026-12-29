@@ -6,6 +6,7 @@ import com.svi.training.tictactoe.dto.response.PlayerResponse;
 import com.svi.training.tictactoe.enums.ErrorMessage;
 import com.svi.training.tictactoe.exception.RecordNotFoundException;
 import com.svi.training.tictactoe.mapper.PageMapper;
+import com.svi.training.tictactoe.mapper.GameMapper;
 import com.svi.training.tictactoe.mapper.PlayerMapper;
 import com.svi.training.tictactoe.model.Move;
 import com.svi.training.tictactoe.repository.GameRepository;
@@ -25,20 +26,22 @@ public class PlayerServiceImpl implements PlayerService {
 
     private final PlayerRepository playerRepository;
     private final GameRepository gameRepository;
+    private final GameMapper gameMapper;
     private final PlayerMapper playerMapper;
     private final PageMapper pageMapper;
 
     public PlayerServiceImpl(PlayerRepository playerRepository,
                              GameRepository gameRepository,
+                             GameMapper gameMapper,
                              PlayerMapper playerMapper,
                              PageMapper pageMapper) {
         this.playerRepository = playerRepository;
         this.gameRepository = gameRepository;
+        this.gameMapper = gameMapper;
         this.playerMapper = playerMapper;
         this.pageMapper = pageMapper;
     }
 
-    /** The most recently active player is first. */
     @Override
     public PageResponse<PlayerResponse> getPlayers(int page, int size) {
         List<PlayerResponse> players = findLatestMoves().stream()
@@ -48,7 +51,6 @@ public class PlayerServiceImpl implements PlayerService {
         return pageMapper.toPage(players, page, size);
     }
 
-    /** The newest game is first. */
     @Override
     public PageResponse<GameResponse> getPlayerGames(UUID playerid, int page, int size) {
         List<UUID> gameIds = playerRepository.findGameIds(playerid);
@@ -56,12 +58,11 @@ public class PlayerServiceImpl implements PlayerService {
             throw new RecordNotFoundException(ErrorMessage.PLAYER_NOT_FOUND.format());
         }
         List<GameResponse> games = gameIds.reversed().stream()
-                .map(GameResponse::new)
+                .map(gameMapper::toResponse)
                 .toList();
         return pageMapper.toPage(games, page, size);
     }
 
-    /** The latest move of each player, from all games. */
     private Collection<Move> findLatestMoves() {
         Map<UUID, Move> latestMoves = new LinkedHashMap<>();
         for (UUID gameid : gameRepository.findAllIds()) {

@@ -12,6 +12,7 @@ import com.svi.training.tictactoe.exception.InvalidMoveException;
 import com.svi.training.tictactoe.exception.RecordNotFoundException;
 import com.svi.training.tictactoe.mapper.MoveMapper;
 import com.svi.training.tictactoe.mapper.PageMapper;
+import com.svi.training.tictactoe.mapper.GameMapper;
 import com.svi.training.tictactoe.model.Move;
 import com.svi.training.tictactoe.repository.GameRepository;
 import com.svi.training.tictactoe.repository.PlayerRepository;
@@ -37,17 +38,20 @@ public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
     private final PlayerRepository playerRepository;
     private final GameRules gameRules;
+    private final GameMapper gameMapper;
     private final MoveMapper moveMapper;
     private final PageMapper pageMapper;
 
     public GameServiceImpl(GameRepository gameRepository,
                            PlayerRepository playerRepository,
                            GameRules gameRules,
+                           GameMapper gameMapper,
                            MoveMapper moveMapper,
                            PageMapper pageMapper) {
         this.gameRepository = gameRepository;
         this.playerRepository = playerRepository;
         this.gameRules = gameRules;
+        this.gameMapper = gameMapper;
         this.moveMapper = moveMapper;
         this.pageMapper = pageMapper;
     }
@@ -66,7 +70,7 @@ public class GameServiceImpl implements GameService {
     @Override
     public PageResponse<GameResponse> getGames(int page, int size) {
         List<GameResponse> games = gameRepository.findAllIds().stream()
-                .map(GameResponse::new)
+                .map(gameMapper::toResponse)
                 .toList();
         return pageMapper.toPage(games, page, size);
     }
