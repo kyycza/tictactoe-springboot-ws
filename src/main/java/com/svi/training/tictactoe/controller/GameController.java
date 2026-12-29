@@ -7,6 +7,7 @@ import com.svi.training.tictactoe.dto.response.MessageResponse;
 import com.svi.training.tictactoe.dto.response.MoveResponse;
 import com.svi.training.tictactoe.dto.response.PageResponse;
 import com.svi.training.tictactoe.service.GameService;
+import com.svi.training.tictactoe.service.MoveService;
 import com.svi.training.tictactoe.util.ResponseUtil;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -25,14 +26,16 @@ import java.util.UUID;
 public class GameController {
 
     private final GameService gameService;
+    private final MoveService moveService;
 
-    public GameController(GameService gameService) {
+    public GameController(GameService gameService, MoveService moveService) {
         this.gameService = gameService;
+        this.moveService = moveService;
     }
 
     @PostMapping("/save")
     public ResponseEntity<MessageResponse> saveMove(@Valid @RequestBody SaveMoveRequest request) {
-        return ResponseEntity.ok(gameService.saveMove(request));
+        return ResponseEntity.ok(moveService.saveMove(request));
     }
 
     @GetMapping
