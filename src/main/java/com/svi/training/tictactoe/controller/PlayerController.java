@@ -27,15 +27,17 @@ public class PlayerController {
     }
 
     @GetMapping
-    public ResponseEntity<PageResponse<PlayerResponse>> getPlayers(@PageNumber @RequestParam(defaultValue = "0") int page,
-                                                                   @PageSize @RequestParam(defaultValue = "10") int size) {
+    public ResponseEntity<PageResponse<PlayerResponse>> getPlayers(
+            @PageNumber @RequestParam(defaultValue = "0") int page,
+            @PageSize @RequestParam(defaultValue = "10") int size) {
         return ResponseUtil.okOrNoContent(playerService.getPlayers(page, size));
     }
 
     @GetMapping("/{playerid}/games")
-    public ResponseEntity<PageResponse<GameResponse>> getPlayerGames(@PathVariable UUID playerid,
-                                                                     @PageNumber @RequestParam(defaultValue = "0") int page,
-                                                                     @PageSize @RequestParam(defaultValue = "10") int size) {
+    public ResponseEntity<PageResponse<GameResponse>> getPlayerGames(
+            @PathVariable UUID playerid,
+            @PageNumber @RequestParam(defaultValue = "0") int page,
+            @PageSize @RequestParam(defaultValue = "10") int size) {
         return ResponseUtil.okOrNoContent(playerService.getPlayerGames(playerid, page, size));
     }
 }

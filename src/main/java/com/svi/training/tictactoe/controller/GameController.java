@@ -41,8 +41,9 @@ public class GameController {
     }
 
     @GetMapping
-    public ResponseEntity<PageResponse<GameResponse>> getGames(@PageNumber @RequestParam(defaultValue = "0") int page,
-                                                               @PageSize @RequestParam(defaultValue = "10") int size) {
+    public ResponseEntity<PageResponse<GameResponse>> getGames(
+            @PageNumber @RequestParam(defaultValue = "0") int page,
+            @PageSize @RequestParam(defaultValue = "10") int size) {
         return ResponseUtil.okOrNoContent(gameService.getGames(page, size));
     }
 

@@ -38,8 +38,9 @@ public class RoomController {
     }
 
     @GetMapping
-    public ResponseEntity<PageResponse<RoomSummaryResponse>> getRooms(@PageNumber @RequestParam(defaultValue = "0") int page,
-                                                                      @PageSize @RequestParam(defaultValue = "10") int size) {
+    public ResponseEntity<PageResponse<RoomSummaryResponse>> getRooms(
+            @PageNumber @RequestParam(defaultValue = "0") int page,
+            @PageSize @RequestParam(defaultValue = "10") int size) {
         return ResponseUtil.okOrNoContent(roomService.getRooms(page, size));
     }
 
