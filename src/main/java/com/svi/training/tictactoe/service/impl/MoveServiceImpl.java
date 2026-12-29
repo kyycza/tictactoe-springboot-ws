@@ -12,6 +12,7 @@ import com.svi.training.tictactoe.repository.GameRepository;
 import com.svi.training.tictactoe.repository.PlayerRepository;
 import com.svi.training.tictactoe.rules.GameRules;
 import com.svi.training.tictactoe.service.MoveService;
+import com.svi.training.tictactoe.service.RoomService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
@@ -21,6 +22,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
+import java.util.List;
 
 @Service
 public class MoveServiceImpl implements MoveService {
@@ -33,17 +35,20 @@ public class MoveServiceImpl implements MoveService {
     private final GameRepository gameRepository;
     private final PlayerRepository playerRepository;
     private final GameRules gameRules;
+    private final RoomService roomService;
     private final MoveMapper moveMapper;
     private final ApplicationEventPublisher eventPublisher;
 
     public MoveServiceImpl(GameRepository gameRepository,
                            PlayerRepository playerRepository,
                            GameRules gameRules,
+                           RoomService roomService,
                            MoveMapper moveMapper,
                            ApplicationEventPublisher eventPublisher) {
         this.gameRepository = gameRepository;
         this.playerRepository = playerRepository;
         this.gameRules = gameRules;
+        this.roomService = roomService;
         this.moveMapper = moveMapper;
         this.eventPublisher = eventPublisher;
     }
@@ -52,7 +57,9 @@ public class MoveServiceImpl implements MoveService {
     public synchronized MessageResponse saveMove(SaveMoveRequest request) {
         checkDate(request.datesave());
         Move move = moveMapper.toModel(request);
-        gameRules.checkMove(move, gameRepository.findMoves(move.gameid()));
+        List<Move> savedMoves = gameRepository.findMoves(move.gameid());
+        gameRules.checkMove(move, savedMoves);
+        roomService.checkMove(move, savedMoves);
 
         gameRepository.saveMove(move);
         playerRepository.addGame(move.playerid(), move.gameid());

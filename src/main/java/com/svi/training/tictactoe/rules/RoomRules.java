@@ -3,6 +3,8 @@ package com.svi.training.tictactoe.rules;
 import com.svi.training.tictactoe.enums.ErrorMessage;
 import com.svi.training.tictactoe.enums.GameResult;
 import com.svi.training.tictactoe.enums.RoomStatus;
+import com.svi.training.tictactoe.enums.Symbol;
+import com.svi.training.tictactoe.exception.InvalidMoveException;
 import com.svi.training.tictactoe.exception.InvalidRequestException;
 import com.svi.training.tictactoe.model.Move;
 import com.svi.training.tictactoe.model.Room;
@@ -54,6 +56,16 @@ public class RoomRules {
         check(player.isReady() && guest != null && guest.isReady(), ErrorMessage.PLAYERS_NOT_READY);
         room.setStatus(RoomStatus.PLAYING);
         room.setGameid(UUID.randomUUID());
+    }
+
+    public void checkMove(Room room, Move move, List<Move> savedMoves) {
+        RoomPlayer player = move.symbol() == Symbol.X ? room.getPlayerX() : room.getPlayerO();
+        if (!move.playerid().equals(player.getPlayerid())) {
+            throw new InvalidMoveException(ErrorMessage.SYMBOL_TAKEN.format(move.symbol()));
+        }
+        if (move.symbol() != gameRules.findTurn(savedMoves, room.getStarter())) {
+            throw new InvalidMoveException(ErrorMessage.NOT_YOUR_TURN.format(move.symbol()));
+        }
     }
 
     public void restart(Room room, UUID playerid, List<Move> moves) {

@@ -3,7 +3,9 @@ package com.svi.training.tictactoe.service;
 import com.svi.training.tictactoe.dto.response.PageResponse;
 import com.svi.training.tictactoe.dto.response.RoomResponse;
 import com.svi.training.tictactoe.dto.response.RoomSummaryResponse;
+import com.svi.training.tictactoe.model.Move;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -32,6 +34,8 @@ public interface RoomService {
     RoomResponse markBack(String code, UUID playerid);
 
     RoomResponse leaveRoom(String code, UUID playerid);
+
+    void checkMove(Move move, List<Move> savedMoves);
 
     Optional<String> findCodeByGame(UUID gameid);
 }

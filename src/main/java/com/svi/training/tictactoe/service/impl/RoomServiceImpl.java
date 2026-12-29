@@ -145,11 +145,13 @@ public class RoomServiceImpl implements RoomService {
     }
 
     @Override
+    public synchronized void checkMove(Move move, List<Move> savedMoves) {
+        findRoomByGame(move.gameid()).ifPresent(room -> roomRules.checkMove(room, move, savedMoves));
+    }
+
+    @Override
     public synchronized Optional<String> findCodeByGame(UUID gameid) {
-        return roomRepository.findAll().stream()
-                .filter(room -> gameid.equals(room.getGameid()))
-                .map(Room::getCode)
-                .findFirst();
+        return findRoomByGame(gameid).map(Room::getCode);
     }
 
     private String createCode() {
@@ -173,6 +175,12 @@ public class RoomServiceImpl implements RoomService {
             throw new RecordNotFoundException(ErrorMessage.ROOM_NOT_FOUND.format());
         }
         return room;
+    }
+
+    private Optional<Room> findRoomByGame(UUID gameid) {
+        return roomRepository.findAll().stream()
+                .filter(room -> gameid.equals(room.getGameid()))
+                .findFirst();
     }
 
     private List<Move> findMoves(Room room) {
