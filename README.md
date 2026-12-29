@@ -193,4 +193,4 @@ The board is not saved in the room file. It is built from the moves of the curre
 
 ## Postman
 
-Import `postman/tictactoe-springboot-ws.postman_collection.json` and run the whole collection in order. It has 59 requests, including the error cases.
+Import `postman/tictactoe-springboot-ws.postman_collection.json` and run the whole collection in order. It has 62 requests, including the error cases.

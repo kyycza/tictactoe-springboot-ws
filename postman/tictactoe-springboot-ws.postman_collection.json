@@ -2166,6 +2166,146 @@
           "response": []
         },
         {
+          "name": "400 X moves first in round 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record could not be saved.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"It is not X's turn.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{roomGameId}}\",\n  \"playerid\": \"{{hostId}}\",\n  \"playerName\": \"Ana\",\n  \"symbol\": \"X\",\n  \"location\": 0,\n  \"datesave\": \"2026-12-24 17:01:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Someone else plays as O",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record could not be saved.\"));",
+                  "pm.test('details are correct', () => pm.expect(pm.response.json().details).to.include(\"Symbol O already belongs to the other player.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{roomGameId}}\",\n  \"playerid\": \"{{playerO}}\",\n  \"playerName\": \"Cara\",\n  \"symbol\": \"O\",\n  \"location\": 0,\n  \"datesave\": \"2026-12-24 17:01:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "O takes cell 4 (O starts round 2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.expect(pm.response.code).to.be.oneOf([200]));",
+                  "pm.test('msg is correct', () => pm.expect(pm.response.json().msg).to.eql(\"Record saved.\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{roomGameId}}\",\n  \"playerid\": \"{{guestId}}\",\n  \"playerName\": \"Ben\",\n  \"symbol\": \"O\",\n  \"location\": 4,\n  \"datesave\": \"2026-12-24 17:01:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Restart the round",
           "event": [
             {
