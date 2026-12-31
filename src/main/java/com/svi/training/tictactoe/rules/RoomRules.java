@@ -59,6 +59,9 @@ public class RoomRules {
     }
 
     public void checkMove(Room room, Move move, List<Move> savedMoves) {
+        if (room.getStatus() != RoomStatus.PLAYING) {
+            throw new InvalidMoveException(ErrorMessage.GAME_FINISHED.format());
+        }
         RoomPlayer player = move.symbol() == Symbol.X ? room.getPlayerX() : room.getPlayerO();
         if (!move.playerid().equals(player.getPlayerid())) {
             throw new InvalidMoveException(ErrorMessage.SYMBOL_TAKEN.format(move.symbol()));
