@@ -153,8 +153,9 @@ controller -> service (interface + impl) -> repository (interface + impl) -> fil
 |---|---|
 | `config` | CORS and WebSocket settings |
 | `controller` | Receives the requests and calls the services |
-| `dto` | What the API receives and returns |
-| `enums` | Fixed values and messages |
+| `constant` | The success and error messages |
+| `dto` | What the API receives and returns, grouped by game, player and room |
+| `enums` | Fixed values, such as the symbol and the room status |
 | `event` | Announces that a room changed or a move was saved |
 | `exception` | Custom exceptions and the global exception handler |
 | `listener` | Listens to the events and sends live updates |
