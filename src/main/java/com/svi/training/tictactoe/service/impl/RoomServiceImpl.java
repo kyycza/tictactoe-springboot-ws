@@ -1,10 +1,10 @@
 package com.svi.training.tictactoe.service.impl;
 
-import com.svi.training.tictactoe.dto.response.PageResponse;
-import com.svi.training.tictactoe.dto.response.RoomResponse;
-import com.svi.training.tictactoe.dto.response.RoomSummaryResponse;
-import com.svi.training.tictactoe.enums.ErrorMessage;
-import com.svi.training.tictactoe.enums.ResponseMessage;
+import com.svi.training.tictactoe.dto.response.common.PageResponse;
+import com.svi.training.tictactoe.dto.response.room.RoomResponse;
+import com.svi.training.tictactoe.dto.response.room.RoomSummaryResponse;
+import com.svi.training.tictactoe.constant.ErrorMessage;
+import com.svi.training.tictactoe.constant.ResponseMessage;
 import com.svi.training.tictactoe.enums.RoomStatus;
 import com.svi.training.tictactoe.event.RoomChangedEvent;
 import com.svi.training.tictactoe.exception.RecordNotFoundException;

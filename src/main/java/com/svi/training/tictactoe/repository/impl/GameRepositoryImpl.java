@@ -1,6 +1,6 @@
 package com.svi.training.tictactoe.repository.impl;
 
-import com.svi.training.tictactoe.enums.ErrorMessage;
+import com.svi.training.tictactoe.constant.ErrorMessage;
 import com.svi.training.tictactoe.enums.Symbol;
 import com.svi.training.tictactoe.exception.StorageException;
 import com.svi.training.tictactoe.model.Move;

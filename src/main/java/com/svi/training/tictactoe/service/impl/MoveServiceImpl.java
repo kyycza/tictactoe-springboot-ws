@@ -1,9 +1,9 @@
 package com.svi.training.tictactoe.service.impl;
 
-import com.svi.training.tictactoe.dto.request.SaveMoveRequest;
-import com.svi.training.tictactoe.dto.response.MessageResponse;
-import com.svi.training.tictactoe.enums.ErrorMessage;
-import com.svi.training.tictactoe.enums.ResponseMessage;
+import com.svi.training.tictactoe.dto.request.game.SaveMoveRequest;
+import com.svi.training.tictactoe.dto.response.common.MessageResponse;
+import com.svi.training.tictactoe.constant.ErrorMessage;
+import com.svi.training.tictactoe.constant.ResponseMessage;
 import com.svi.training.tictactoe.event.MoveSavedEvent;
 import com.svi.training.tictactoe.exception.InvalidMoveException;
 import com.svi.training.tictactoe.mapper.MoveMapper;

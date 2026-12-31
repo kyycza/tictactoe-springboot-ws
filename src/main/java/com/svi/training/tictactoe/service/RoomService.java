@@ -1,8 +1,8 @@
 package com.svi.training.tictactoe.service;
 
-import com.svi.training.tictactoe.dto.response.PageResponse;
-import com.svi.training.tictactoe.dto.response.RoomResponse;
-import com.svi.training.tictactoe.dto.response.RoomSummaryResponse;
+import com.svi.training.tictactoe.dto.response.common.PageResponse;
+import com.svi.training.tictactoe.dto.response.room.RoomResponse;
+import com.svi.training.tictactoe.dto.response.room.RoomSummaryResponse;
 import com.svi.training.tictactoe.model.Move;
 
 import java.util.List;

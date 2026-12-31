@@ -1,4 +1,4 @@
-package com.svi.training.tictactoe.dto.request;
+package com.svi.training.tictactoe.dto.request.game;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

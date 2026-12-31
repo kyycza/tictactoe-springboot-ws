@@ -1,10 +1,10 @@
 package com.svi.training.tictactoe.mapper;
 
-import com.svi.training.tictactoe.dto.response.RoomPlayerResponse;
-import com.svi.training.tictactoe.dto.response.RoomResponse;
-import com.svi.training.tictactoe.dto.response.RoomSummaryResponse;
+import com.svi.training.tictactoe.dto.response.room.RoomPlayerResponse;
+import com.svi.training.tictactoe.dto.response.room.RoomResponse;
+import com.svi.training.tictactoe.dto.response.room.RoomSummaryResponse;
 import com.svi.training.tictactoe.enums.GameResult;
-import com.svi.training.tictactoe.enums.ResponseMessage;
+import com.svi.training.tictactoe.constant.ResponseMessage;
 import com.svi.training.tictactoe.enums.Symbol;
 import com.svi.training.tictactoe.model.Move;
 import com.svi.training.tictactoe.model.Room;

@@ -1,8 +1,8 @@
 package com.svi.training.tictactoe.controller;
 
-import com.svi.training.tictactoe.dto.response.GameResponse;
-import com.svi.training.tictactoe.dto.response.PageResponse;
-import com.svi.training.tictactoe.dto.response.PlayerResponse;
+import com.svi.training.tictactoe.dto.response.game.GameResponse;
+import com.svi.training.tictactoe.dto.response.common.PageResponse;
+import com.svi.training.tictactoe.dto.response.player.PlayerResponse;
 import com.svi.training.tictactoe.service.PlayerService;
 import com.svi.training.tictactoe.util.ResponseUtil;
 import com.svi.training.tictactoe.validation.PageNumber;

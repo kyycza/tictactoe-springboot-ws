@@ -1,11 +1,11 @@
 package com.svi.training.tictactoe.service.impl;
 
-import com.svi.training.tictactoe.dto.response.GameResponse;
-import com.svi.training.tictactoe.dto.response.ListResponse;
-import com.svi.training.tictactoe.dto.response.MoveResponse;
-import com.svi.training.tictactoe.dto.response.PageResponse;
-import com.svi.training.tictactoe.enums.ErrorMessage;
-import com.svi.training.tictactoe.enums.ResponseMessage;
+import com.svi.training.tictactoe.dto.response.game.GameResponse;
+import com.svi.training.tictactoe.dto.response.common.ListResponse;
+import com.svi.training.tictactoe.dto.response.game.MoveResponse;
+import com.svi.training.tictactoe.dto.response.common.PageResponse;
+import com.svi.training.tictactoe.constant.ErrorMessage;
+import com.svi.training.tictactoe.constant.ResponseMessage;
 import com.svi.training.tictactoe.exception.RecordNotFoundException;
 import com.svi.training.tictactoe.mapper.GameMapper;
 import com.svi.training.tictactoe.mapper.MoveMapper;

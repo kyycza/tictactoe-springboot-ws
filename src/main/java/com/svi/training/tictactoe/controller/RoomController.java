@@ -1,10 +1,10 @@
 package com.svi.training.tictactoe.controller;
 
-import com.svi.training.tictactoe.dto.request.CharacterRequest;
-import com.svi.training.tictactoe.dto.request.PlayerNameRequest;
-import com.svi.training.tictactoe.dto.response.PageResponse;
-import com.svi.training.tictactoe.dto.response.RoomResponse;
-import com.svi.training.tictactoe.dto.response.RoomSummaryResponse;
+import com.svi.training.tictactoe.dto.request.room.CharacterRequest;
+import com.svi.training.tictactoe.dto.request.room.PlayerNameRequest;
+import com.svi.training.tictactoe.dto.response.common.PageResponse;
+import com.svi.training.tictactoe.dto.response.room.RoomResponse;
+import com.svi.training.tictactoe.dto.response.room.RoomSummaryResponse;
 import com.svi.training.tictactoe.service.RoomService;
 import com.svi.training.tictactoe.util.ResponseUtil;
 import com.svi.training.tictactoe.validation.PageNumber;

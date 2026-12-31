@@ -1,6 +1,6 @@
 package com.svi.training.tictactoe.util;
 
-import com.svi.training.tictactoe.dto.response.PageResponse;
+import com.svi.training.tictactoe.dto.response.common.PageResponse;
 import org.springframework.http.ResponseEntity;
 
 public final class ResponseUtil {

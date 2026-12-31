@@ -1,4 +1,4 @@
-package com.svi.training.tictactoe.dto.request;
+package com.svi.training.tictactoe.dto.request.room;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

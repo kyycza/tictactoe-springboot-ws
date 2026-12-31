@@ -1,8 +1,8 @@
 package com.svi.training.tictactoe.exception;
 
-import com.svi.training.tictactoe.dto.response.ErrorResponse;
-import com.svi.training.tictactoe.enums.ErrorMessage;
-import com.svi.training.tictactoe.enums.ResponseMessage;
+import com.svi.training.tictactoe.dto.response.common.ErrorResponse;
+import com.svi.training.tictactoe.constant.ErrorMessage;
+import com.svi.training.tictactoe.constant.ResponseMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.MessageSourceResolvable;

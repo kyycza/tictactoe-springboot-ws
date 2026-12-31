@@ -1,6 +1,6 @@
 package com.svi.training.tictactoe.mapper;
 
-import com.svi.training.tictactoe.dto.response.PlayerResponse;
+import com.svi.training.tictactoe.dto.response.player.PlayerResponse;
 import com.svi.training.tictactoe.model.Move;
 import org.springframework.stereotype.Component;
 

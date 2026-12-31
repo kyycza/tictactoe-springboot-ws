@@ -1,7 +1,7 @@
 package com.svi.training.tictactoe.mapper;
 
-import com.svi.training.tictactoe.dto.request.SaveMoveRequest;
-import com.svi.training.tictactoe.dto.response.MoveResponse;
+import com.svi.training.tictactoe.dto.request.game.SaveMoveRequest;
+import com.svi.training.tictactoe.dto.response.game.MoveResponse;
 import com.svi.training.tictactoe.enums.Symbol;
 import com.svi.training.tictactoe.model.Move;
 import org.springframework.stereotype.Component;

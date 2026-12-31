@@ -1,4 +1,4 @@
-package com.svi.training.tictactoe.dto.response;
+package com.svi.training.tictactoe.dto.response.common;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 

@@ -1,4 +1,4 @@
-package com.svi.training.tictactoe.dto.response;
+package com.svi.training.tictactoe.dto.response.room;
 
 import java.util.List;
 import java.util.UUID;

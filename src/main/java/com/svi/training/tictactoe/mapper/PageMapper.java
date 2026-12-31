@@ -1,7 +1,7 @@
 package com.svi.training.tictactoe.mapper;
 
-import com.svi.training.tictactoe.dto.response.PageResponse;
-import com.svi.training.tictactoe.enums.ResponseMessage;
+import com.svi.training.tictactoe.dto.response.common.PageResponse;
+import com.svi.training.tictactoe.constant.ResponseMessage;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

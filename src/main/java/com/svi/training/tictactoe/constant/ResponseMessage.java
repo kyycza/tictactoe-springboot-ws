@@ -1,4 +1,4 @@
-package com.svi.training.tictactoe.enums;
+package com.svi.training.tictactoe.constant;
 
 public enum ResponseMessage {
 

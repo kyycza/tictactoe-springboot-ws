@@ -1,7 +1,7 @@
 package com.svi.training.tictactoe.service;
 
-import com.svi.training.tictactoe.dto.request.SaveMoveRequest;
-import com.svi.training.tictactoe.dto.response.MessageResponse;
+import com.svi.training.tictactoe.dto.request.game.SaveMoveRequest;
+import com.svi.training.tictactoe.dto.response.common.MessageResponse;
 
 public interface MoveService {
 
